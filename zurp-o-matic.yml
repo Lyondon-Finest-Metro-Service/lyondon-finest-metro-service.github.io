@@ -2,8 +2,8 @@ org: Lyondon-Finest-Metro-Service
 site: https://lyondon-finest-metro-service.github.io
 reservedSlugs: []
 orgReadmeRepo: .github
-# A member without a poster fails a strict build (setup guide, § 5): one of ours has none.
-strict: false
+# A fault in a sheet stops the build. A member that declares no poster is no fault (setup guide, § 5).
+strict: true
 
 members:
   assets: hardware
