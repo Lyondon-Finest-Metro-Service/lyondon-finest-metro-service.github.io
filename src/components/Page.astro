@@ -8,7 +8,7 @@ import { buildStamp } from '../../zurp-o-matic/build-stamp.mjs';
 import { fixedValue, langAttributes, langHead } from '../../zurp-o-matic/lang/page.mjs';
 import { DEFAULT_LANG, config } from '../lib/network.mjs';
 import T from './T.astro';
-const { titles, description, home = false } = Astro.props;
+const { titles, description, home = false, card = 'network' } = Astro.props;
 const head = langHead({ langs: ['fr', 'en'], defaultLang: DEFAULT_LANG, titles });
 const stamp = buildStamp();
 ---
@@ -19,6 +19,14 @@ const stamp = buildStamp();
     <meta name="viewport" content="width=device-width" />
     <title>{fixedValue(titles, DEFAULT_LANG)}</title>
     <meta name="description" content={fixedValue(description, DEFAULT_LANG)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lyondon Finest Metro Service" />
+    <meta property="og:title" content={fixedValue(titles, DEFAULT_LANG)} />
+    <meta property="og:description" content={fixedValue(description, DEFAULT_LANG)} />
+    <meta property="og:image" content={`${config.site}/cards/${card}.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#111111" />
     <link rel="icon" href="/favicon.svg" />
     <style is:inline set:html={head.style}></style>

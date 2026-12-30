@@ -24,7 +24,7 @@ const paragraphs = p.description && langVersions(Array.isArray(p.description) ? 
 const alt = p.posterAlt ? langAttributes({ alt: p.posterAlt }, DEFAULT_LANG) : { alt: '' };
 const title = `${p.name} · Lyondon Finest Metro Service`;
 ---
-<Page titles={{ fr: title, en: title }} description={p.tagline ?? p.name}>
+<Page titles={{ fr: title, en: title }} description={p.tagline ?? p.name} card={`station-${p.slug}`}>
   <section class="door station">
     <Lamp number={numberOf(p.slug, line.letter)} lit={status.state === 'open'} />
     <h1>{p.name}</h1>

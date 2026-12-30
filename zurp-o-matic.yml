@@ -26,6 +26,11 @@ sheetFields:
   category: { type: text, optional: true }
   posterAlt: { type: text, optional: true }
 
+# Under the name of each project in the README of the organisation.
+projectSummary: tagline
+
 files:
+  readmeKitSiteTexts: content/site.yml
+  readmeKitPitch: content/pitch.md
   simulator: catalog-simulator
   dist: dist
