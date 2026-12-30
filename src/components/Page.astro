@@ -5,7 +5,7 @@ import '@fontsource/barlow/400.css';
 import '@fontsource/barlow/600.css';
 import '../styles/site.css';
 import { buildStamp } from '../../zurp-o-matic/build-stamp.mjs';
-import { fixedValue, langHead } from '../../zurp-o-matic/lang/page.mjs';
+import { fixedValue, langAttributes, langHead } from '../../zurp-o-matic/lang/page.mjs';
 import { DEFAULT_LANG, config } from '../lib/network.mjs';
 import T from './T.astro';
 const { titles, description, home = false } = Astro.props;
@@ -31,7 +31,7 @@ const stamp = buildStamp();
         <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M7 4v13l8 8h13" fill="none" stroke="#ffc20e" stroke-width="5" stroke-linejoin="round" /><circle cx="7" cy="6" r="4" fill="#111" stroke="#ffc20e" stroke-width="3" /></svg>
         {!home && <span>Lyondon Finest Metro Service</span>}
       </a>
-      <div class="langs" role="group" aria-label="Langue / Language">
+      <div class="langs" role="group" {...langAttributes({ 'aria-label': { fr: 'Langue', en: 'Language' } }, DEFAULT_LANG)}>
         <button type="button" data-lang-choice="fr" lang="fr" aria-label="Français">FR</button>
         <button type="button" data-lang-choice="en" lang="en" aria-label="English">EN</button>
       </div>

@@ -1,13 +1,17 @@
 name: Dernière rame
 tagline:
   fr: L'heure du dernier départ, correspondances comprises.
-category: { fr: Calcul d'horaires }
+  en: The time of the last departure, connections included.
+category: { fr: Calcul d'horaires, en: Timetable calculator }
 section: Exploitation
 status: released
 kinds: [software]
 description:
   fr:
     - Donner une station d'arrivée, recevoir l'heure à laquelle il faut être sur le quai. Pas une minute de plus.
+  en:
+    - Give a destination station, get the time you need to be on the platform. Not a minute later.
 poster: poster.png
 posterAlt:
   fr: Une seule fenêtre allumée dans une rame, la nuit.
+  en: A single lit window on a train, at night.

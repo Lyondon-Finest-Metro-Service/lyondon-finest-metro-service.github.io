@@ -1,5 +1,5 @@
-## State of the works
+## Progress of the works
 
-- The tracks are surveyed.
+- The track layout has been surveyed.
 - The position of the trains is read every ten seconds.
-- The count gives nine trains. The register gives eight.
+- The count finds nine trains. The register lists eight.

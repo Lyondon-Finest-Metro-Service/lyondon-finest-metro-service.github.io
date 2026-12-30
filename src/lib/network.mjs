@@ -11,7 +11,7 @@ const LINES = {
   Exploitation: { letter: 'A', title: { fr: 'Exploitation', en: 'Operations' } },
   Stations: { letter: 'B', title: { fr: 'Stations', en: 'Stations' } },
   'Matériel roulant': { letter: 'C', title: { fr: 'Matériel roulant', en: 'Rolling stock' } },
-  Homologation: { letter: 'D', title: { fr: 'Homologation', en: 'Approval' } },
+  Homologation: { letter: 'D', title: { fr: 'Homologation', en: 'Homologation' } },
 };
 export const lineOf = (section) => LINES[section] ?? { letter: null, title: section };
 

@@ -1,6 +1,6 @@
 ---
 // The map, drawn from the catalog: one track per line, one stop per station.
-import { langVersions } from '../../zurp-o-matic/lang/page.mjs';
+import { langAttributes, langVersions } from '../../zurp-o-matic/lang/page.mjs';
 import { DEFAULT_LANG, statusOf } from '../lib/network.mjs';
 const { lines } = Astro.props;
 const GAP = 96, OFF = 23, HUB = 40, BEND = 100, STEP = 330, T = 12;
@@ -27,7 +27,7 @@ const drawn = lines.map((l, i) => {
 const W = Math.max(860, ...drawn.map((d) => d.end + 92 + 170));
 const last = from(lines.length - 1);
 ---
-<svg class="map" viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Plan du réseau">
+<svg class="map" viewBox={`0 0 ${W} ${H}`} role="group" {...langAttributes({ 'aria-label': { fr: 'Plan du réseau', en: 'Network map' } }, DEFAULT_LANG)}>
   <defs>
     <pattern id="works" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#fff" /><path d="M0 0h8v8H0zM8 8h8v8H8z" fill="#111" /></pattern>
   </defs>

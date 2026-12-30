@@ -11,8 +11,8 @@ description:
     - Le plan des voies de garage, avec la position de chaque rame et sa prochaine sortie.
     - En travaux. Le plan est juste, le compte des rames ne l'est pas encore.
   en:
-    - The map of the stabling tracks, with the position of each train and its next departure.
-    - Under construction. The map is right, the number of trains is not yet.
+    - The map of the stabling sidings, with each train's position and next departure.
+    - Under construction. The map is right. The train count is not, yet.
 poster: poster.png
 posterAlt:
   fr: Un faisceau de voies s'ouvre en éventail vers la droite.

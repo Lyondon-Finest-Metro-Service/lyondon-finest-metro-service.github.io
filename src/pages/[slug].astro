@@ -29,7 +29,7 @@ const title = `${p.name} · Lyondon Finest Metro Service`;
     <Lamp number={numberOf(p.slug, line.letter)} lit={status.state === 'open'} />
     <h1>{p.name}</h1>
   </section>
-  <nav class="strip" aria-label="Ligne">
+  <nav class="strip" {...langAttributes({ 'aria-label': { fr: 'Ligne', en: 'Line' } }, DEFAULT_LANG)}>
     <a class="to-line" href="/#traffic"><Badge line={line} /><T v={line.title} /></a>
     <ol>
       {line.stations.map((s) => <li data-state={statusOf(s.status).state}><a href={`/${s.slug}/`} aria-current={s.slug === p.slug ? 'page' : undefined}>{s.name}</a></li>)}

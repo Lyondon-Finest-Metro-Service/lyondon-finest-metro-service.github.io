@@ -4,10 +4,10 @@
 2. Name each post.
 3. Run `main-courante serve`.
 
-## Add an officer
+## Add a staff member
 
 ```sh
 main-courante agent add --poste terminus
 ```
 
-The officer picks a code at the first shift.
+Staff members choose their own code on their first shift.

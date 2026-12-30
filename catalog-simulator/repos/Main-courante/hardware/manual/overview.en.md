@@ -1,10 +1,10 @@
-Main courante replaces the notebook of the control room. It runs on one server and is read from any post of the network.
+Main courante replaces the control room logbook. It runs on one server and can be read from any post on the network.
 
 ## What it records
 
 | Field | Contents |
 |---|---|
-| Time | Set by the server, never by the officer |
+| Time | Set by the server, never by staff |
 | Place | Station, platform or train |
 | Fact | One sentence |
 | Follow-up | Empty, or the number of the line that corrects it |
