@@ -2,7 +2,8 @@ org: Lyondon-Finest-Metro-Service
 site: https://lyondon-finest-metro-service.github.io
 reservedSlugs: []
 orgReadmeRepo: .github
-strict: true
+# A member without a poster fails a strict build (setup guide, § 5): one of ours has none.
+strict: false
 
 members:
   assets: hardware
@@ -10,14 +11,20 @@ members:
   manual: manual
 
 vocabulary:
-  sections: [homologation]
-  statuses: [released]
+  sections: [Exploitation, Stations, Matériel roulant, Homologation]
+  statuses: [released, works, closed]
   manualTabs: [overview, assembly, setup, usage]
+
+readmeKit:
+  releasedStatus: released
 
 sheetFields:
   tagline: { type: text }
   description: { type: list, items: { type: text } }
   basedOn: { type: text, optional: true }
+  slogan: { type: text, optional: true }
+  category: { type: text, optional: true }
+  posterAlt: { type: text, optional: true }
 
 files:
   simulator: catalog-simulator

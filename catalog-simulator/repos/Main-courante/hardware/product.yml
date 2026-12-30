@@ -1,0 +1,19 @@
+name: Main courante
+tagline:
+  fr: Le journal d'exploitation du réseau, tenu à la minute.
+  en: The operations log of the network, kept to the minute.
+category: { fr: Journal d'exploitation, en: Operations log }
+section: Exploitation
+status: released
+kinds: [software]
+description:
+  fr:
+    - Chaque poste écrit dans le même journal. Une ligne par événement, avec l'heure, le lieu et le nom de l'agent.
+    - Une ligne écrite ne s'efface pas. Elle se corrige par une autre ligne.
+  en:
+    - Every post writes in the same log. One line per event, with the time, the place and the name of the officer.
+    - A line once written is never erased. It is corrected by another line.
+poster: poster.png
+posterAlt:
+  fr: Une main courante jaune descend un escalier bleu.
+  en: A yellow handrail runs down a blue staircase.

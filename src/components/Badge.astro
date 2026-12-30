@@ -1,0 +1,4 @@
+---
+const { line } = Astro.props;
+---
+{line.letter && <span class="badge" style={`--line:${line.colour};--ink:${line.ink}`}>{line.letter}</span>}

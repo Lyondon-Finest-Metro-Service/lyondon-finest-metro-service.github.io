@@ -1,0 +1,45 @@
+---
+import '@fontsource/hammersmith-one/400.css';
+import '@fontsource-variable/cabin/wght.css';
+import '../styles/site.css';
+import { buildStamp } from '../../zurp-o-matic/build-stamp.mjs';
+import { fixedValue, langHead } from '../../zurp-o-matic/lang/page.mjs';
+import { DEFAULT_LANG, config } from '../lib/network.mjs';
+import T from './T.astro';
+const { titles, description } = Astro.props;
+const head = langHead({ langs: ['fr', 'en'], defaultLang: DEFAULT_LANG, titles });
+const stamp = buildStamp();
+---
+<!doctype html>
+<html lang={DEFAULT_LANG}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{fixedValue(titles, DEFAULT_LANG)}</title>
+    <meta name="description" content={fixedValue(description, DEFAULT_LANG)} />
+    <meta name="theme-color" content="#14235c" />
+    <link rel="icon" href="/favicon.svg" />
+    <style is:inline set:html={head.style}></style>
+    <script is:inline set:html={head.script}></script>
+  </head>
+  <body>
+    <a class="skip" href="#main"><T v={{ fr: 'Aller au contenu', en: 'Skip to content' }} /></a>
+    <header class="top">
+      <a class="mark" href="/">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M7 4v13l8 8h13" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" /><circle cx="7" cy="6" r="4" fill="#14235c" stroke="#fff" stroke-width="3" /></svg>
+        <span>Lyondon Finest Metro Service</span>
+      </a>
+      <div class="langs" role="group" aria-label="Langue / Language">
+        <button type="button" data-lang-choice="fr" lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-lang-choice="en" lang="en" aria-label="English">EN</button>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <p><T v={{ fr: 'Le réseau est relevé chaque nuit.', en: 'The network is surveyed every night.' }} /></p>
+      <p>
+        <a href={`https://github.com/${config.org}`}>GitHub</a>{' · '}<a href={stamp.page}>{stamp.engine}</a> · {stamp.date}{stamp.rev && <> · <code title={stamp.commit}>{stamp.rev}</code></>}
+      </p>
+    </footer>
+  </body>
+</html>

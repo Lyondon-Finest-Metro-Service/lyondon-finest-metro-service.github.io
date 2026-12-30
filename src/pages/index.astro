@@ -1,27 +1,53 @@
 ---
-import { getCollection } from 'astro:content';
-import { fixedValue } from '../../zurp-o-matic/lang/page.mjs';
-import { assembleCatalog } from '../../zurp-o-matic/catalog/assemble.mjs';
-import { readConfig } from '../../zurp-o-matic/config.mjs';
-
-const { vocabulary } = readConfig(process.cwd());
-const products = assembleCatalog({
-  products: (await getCollection('repoProducts')).map((e) => e.data),
-  sections: vocabulary.sections.map((id: string) => ({ id })),
-});
+import Page from '../components/Page.astro';
+import T from '../components/T.astro';
+import Badge from '../components/Badge.astro';
+import Map from '../components/Map.astro';
+import { network, statusOf } from '../lib/network.mjs';
+const { products, lines } = await network();
+const n = (count, one, many) => `${count} ${count > 1 ? many : one}`;
+const count = {
+  fr: `${n(lines.length, 'ligne', 'lignes')}, ${n(products.length, 'station', 'stations')}.`,
+  en: `${n(lines.length, 'line', 'lines')}, ${n(products.length, 'station', 'stations')}.`,
+};
 ---
-<html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Lyondon Finest Metro Service</title>
-  </head>
-  <body>
-    <h1>Lyondon Finest Metro Service</h1>
-    <ul>
-      {products.map((p) => (
-        <li><a href={`/${p.slug}/`}>{p.name}</a> — {p.section}, {p.status} — {fixedValue(p.tagline, 'fr')}</li>
+<Page titles={{ fr: 'Lyondon Finest Metro Service', en: 'Lyondon Finest Metro Service' }} description={{ fr: 'Le plan du réseau et l’état du trafic.', en: 'The map of the network and the state of the service.' }}>
+  <section class="wall">
+    <div class="plate"><h1>Lyondon</h1><p><T v={count} /></p></div>
+    <div class="panel mapped"><Map lines={lines} /></div>
+  </section>
+  <div class="sheet">
+    <section class="traffic" id="traffic">
+      <h2><T v={{ fr: 'État du trafic', en: 'Service status' }} /></h2>
+      {lines.map((l) => (
+        <section class="track" style={`--line:${l.colour}`}>
+          <h3><Badge line={l} /><T v={l.title} /></h3>
+          <ul>
+            {l.stations.map((p) => {
+              const s = statusOf(p.status);
+              return (
+                <li data-state={s.state}>
+                  <a href={`/${p.slug}/`}>{p.name}</a>
+                  {p.tagline && <T as="p" v={p.tagline} />}
+                  <span class="state"><T v={s.label} />{p.release && <b>{p.release.tag}</b>}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
       ))}
-    </ul>
-  </body>
-</html>
+    </section>
+    <aside class="notice">
+      <h2><T v={{ fr: 'Avis aux voyageurs', en: 'Notice to passengers' }} /></h2>
+      <T as="p" v={{
+        fr: 'En raison de travaux au dépôt, la dernière rame part à 0 h 20 jusqu’à nouvel ordre.',
+        en: 'Owing to works at the depot, the last train leaves at 00:20 until further notice.',
+      }} />
+      <T as="p" v={{
+        fr: 'Tenez la main courante dans les escaliers. Les objets oubliés sont portés à la consigne.',
+        en: 'Please hold the handrail on the stairs. Items left behind are taken to the lockers.',
+      }} />
+      <T as="p" class="signed" v={{ fr: 'La direction', en: 'The management' }} />
+    </aside>
+  </div>
+</Page>

@@ -1,36 +1,97 @@
 ---
-import { getCollection } from 'astro:content';
+import '@fontsource/doto/900.css';
 import { Image } from 'astro:assets';
-import { fixedValue } from '../../zurp-o-matic/lang/page.mjs';
-import { readConfig } from '../../zurp-o-matic/config.mjs';
+import { fixedValue, langAttributes, langVersions } from '../../zurp-o-matic/lang/page.mjs';
+import Page from '../components/Page.astro';
+import T from '../components/T.astro';
+import Badge from '../components/Badge.astro';
+import { DEFAULT_LANG, TABS, config, dateOf, network, statusOf } from '../lib/network.mjs';
 import { manualHtml } from '../lib/manual.mjs';
 
 export async function getStaticPaths() {
-  return (await getCollection('repoProducts')).map((e) => ({ params: { slug: e.data.slug }, props: { product: e.data } }));
+  const { lines } = await network();
+  return lines.flatMap((line) => line.stations.map((product) => ({ params: { slug: product.slug }, props: { product, line } })));
 }
-const { product: p } = Astro.props;
-const shown = readConfig(process.cwd()).vocabulary.manualTabs.filter((id: string) => p.manual?.tabs.some((t) => t.id === id));
-const tabs = shown.map((id: string) => p.manual.tabs.find((t) => t.id === id));
+const { product: p, line } = Astro.props;
+const status = statusOf(p.status);
+const shown = config.vocabulary.manualTabs.filter((id) => p.manual?.tabs.some((t) => t.id === id));
+const tabs = shown.map((id) => {
+  const files = p.manual.tabs.find((t) => t.id === id).files;
+  return { id, title: TABS[id] ?? id, text: langVersions(Object.fromEntries(files.map((f) => [f.lang, f])), DEFAULT_LANG) };
+});
+const paragraphs = p.description && langVersions(Array.isArray(p.description) ? { fr: p.description } : p.description, DEFAULT_LANG);
+const alt = p.posterAlt ? langAttributes({ alt: p.posterAlt }, DEFAULT_LANG) : { alt: '' };
+const title = `${p.name} · Lyondon Finest Metro Service`;
 ---
-<html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>{p.name}</title>
-    <style is:global>img { max-width: 100%; height: auto; }</style>
-  </head>
-  <body>
-    <p><a href="/">Accueil</a></p>
-    <h1>{p.name}</h1>
-    <p>{p.section}, {p.status}{p.release && `, ${p.release.tag}`}</p>
-    {p.tagline && <p>{fixedValue(p.tagline, 'fr')}</p>}
-    {p.poster && <Image src={p.poster} alt="" width={420} />}
-    {(fixedValue(p.description, 'fr') ?? []).map((t: string) => <p>{t}</p>)}
-    {tabs.map((tab) => tab.files.map((file) => (
-      <section id={`${tab.id}.${file.lang}`} lang={file.lang}>
-        <h2>{tab.id} ({file.lang})</h2>
-        <Fragment set:html={manualHtml(p, tab.id, file, shown)} />
-      </section>
-    )))}
-  </body>
-</html>
+<Page titles={{ fr: title, en: title }} description={p.tagline ?? p.name}>
+  <section class="wall station" style={`--line:${line.colour}`}>
+    <div class="plate"><h1>{p.name}</h1></div>
+  </section>
+  <nav class="strip" style={`--line:${line.colour}`} aria-label="Ligne">
+    <a class="to-line" href="/#traffic"><Badge line={line} /><T v={line.title} /></a>
+    <ol>
+      {line.stations.map((s) => <li data-state={statusOf(s.status).state}><a href={`/${s.slug}/`} aria-current={s.slug === p.slug ? 'page' : undefined}>{s.name}</a></li>)}
+    </ol>
+  </nav>
+  <article class="station-body" class:list={[{ 'no-poster': !p.poster }]}>
+    {p.poster && <Image class="poster" src={p.poster} width={760} {...alt} loading="eager" />}
+    <div class="about">
+      {p.tagline && <T as="p" class="tagline" v={p.tagline} />}
+      <div class="board">
+        <p><T v={{ fr: 'État', en: 'Status' }} /><b><T v={status.label} /></b></p>
+        <p><T v={{ fr: 'Dernier passage', en: 'Last arrival' }} /><b>{p.release ? p.release.tag : <T v={{ fr: 'aucun', en: 'none' }} />}</b></p>
+      </div>
+      {paragraphs && <div {...paragraphs.group}>{paragraphs.versions.map((v) => <div {...v.attrs}>{v.value.map((t) => <p>{t}</p>)}</div>)}</div>}
+      <dl>
+        {p.category && <><dt><T v={{ fr: 'Type', en: 'Type' }} /></dt><dd><T v={p.category} /></dd></>}
+        {p.basedOn && <><dt><T v={{ fr: 'D’après', en: 'Based on' }} /></dt><dd><T v={p.basedOn} /></dd></>}
+        {p.release && <><dt><T v={{ fr: 'Version du', en: 'Released' }} /></dt><dd><T v={dateOf(p.release.publishedAt)} /></dd></>}
+        {p.license && <><dt><T v={{ fr: 'Licence', en: 'Licence' }} /></dt><dd>{p.license.spdx_id ?? p.license.name}</dd></>}
+        <dt><T v={{ fr: 'Dépôt', en: 'Repository' }} /></dt><dd><a href={p.repo}>{p.repo.split('/').pop()}</a></dd>
+      </dl>
+    </div>
+  </article>
+  {tabs.length > 0 && (
+    <section class="manual" style={`--line:${line.colour}`}>
+      <h2><T v={{ fr: 'Manuel', en: 'Manual' }} /></h2>
+      <div class="stops" hidden={tabs.length < 2}>
+        {tabs.map((t) => <a href={`#${t.id}`} data-tab={t.id}><T v={t.title} /></a>)}
+      </div>
+      {tabs.map((t) => (
+        <section class="text" id={t.id} data-panel={t.id}>
+          <h3 class="text-title"><T v={t.title} /></h3>
+          <div {...t.text.group}>
+            {t.text.versions.map((v) => <div id={`${t.id}.${v.value.lang}`} {...v.attrs} set:html={manualHtml(p, t.id, v.value, shown)} />)}
+          </div>
+        </section>
+      ))}
+    </section>
+  )}
+</Page>
+<script>
+  // The tabs of the manual. Without this script, every text is on the page, one after the other.
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
+  const tabs = [...document.querySelectorAll<HTMLElement>('[data-tab]')];
+  function show(scroll: boolean) {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const target = id ? document.getElementById(id) : null;
+    const panel = target?.closest<HTMLElement>('[data-panel]') ?? (id ? null : panels[0]);
+    if (!panel) return;
+    for (const p of panels) p.hidden = p !== panel;
+    for (const t of tabs) t.dataset.tab === panel.dataset.panel ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current');
+    if (scroll && target && target !== panel) target.scrollIntoView();
+  }
+  if (panels.length > 1) {
+    document.documentElement.classList.add('tabbed');
+    for (const p of panels.slice(1)) p.hidden = true;
+    tabs[0]?.setAttribute('aria-current', 'true');
+    for (const t of tabs) t.addEventListener('click', (e) => {
+      e.preventDefault();
+      history.pushState(null, '', t.getAttribute('href'));
+      show(false);
+    });
+    addEventListener('hashchange', () => show(true));
+    addEventListener('popstate', () => show(false));
+    show(true);
+  }
+</script>

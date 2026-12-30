@@ -1,0 +1,19 @@
+name: Dépôt
+tagline:
+  fr: Où dort chaque rame, et depuis quand.
+  en: Where each train sleeps, and since when.
+category: { fr: Suivi du garage, en: Stabling tracker }
+section: Matériel roulant
+status: works
+kinds: [software]
+description:
+  fr:
+    - Le plan des voies de garage, avec la position de chaque rame et sa prochaine sortie.
+    - En travaux. Le plan est juste, le compte des rames ne l'est pas encore.
+  en:
+    - The map of the stabling tracks, with the position of each train and its next departure.
+    - Under construction. The map is right, the number of trains is not yet.
+poster: poster.png
+posterAlt:
+  fr: Un faisceau de voies s'ouvre en éventail vers la droite.
+  en: A fan of tracks opens to the right.

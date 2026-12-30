@@ -1,0 +1,8 @@
+---
+// A text, written once or by language: the engine's mechanism shows the reader's.
+import { langVersions } from '../../zurp-o-matic/lang/page.mjs';
+import { DEFAULT_LANG } from '../lib/network.mjs';
+const { v, as: Tag = 'span', ...rest } = Astro.props;
+const t = v !== null && typeof v === 'object' ? langVersions(v, DEFAULT_LANG) : null;
+---
+{t ? <Tag {...rest} {...t.group}>{t.versions.map((x) => <span {...x.attrs}>{x.value}</span>)}</Tag> : <Tag {...rest}>{v}</Tag>}

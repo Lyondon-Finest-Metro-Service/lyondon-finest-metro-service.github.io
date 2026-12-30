@@ -1,0 +1,15 @@
+name: Consigne
+tagline:
+  fr: Des casiers automatiques, un code, aucune question.
+  en: Automatic lockers, one code, no questions.
+category: { fr: Casiers de station, en: Station lockers }
+section: Stations
+status: released
+kinds: [hardware, firmware]
+description:
+  fr:
+    - Douze casiers, un clavier et une serrure par porte. Le voyageur dépose, reçoit un code, et repart les mains libres.
+    - Passé soixante-douze heures, le contenu rejoint les objets trouvés.
+  en:
+    - Twelve lockers, one keypad, one lock per door. Travellers drop their things, get a code, and leave with free hands.
+    - After seventy-two hours, the contents join the lost property.

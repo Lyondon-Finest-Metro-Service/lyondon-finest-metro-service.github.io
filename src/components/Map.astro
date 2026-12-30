@@ -1,0 +1,49 @@
+---
+// The map, drawn from the catalog: one track per line, one stop per station.
+import { langVersions } from '../../zurp-o-matic/lang/page.mjs';
+import { DEFAULT_LANG, statusOf } from '../lib/network.mjs';
+const { lines } = Astro.props;
+const GAP = 92, OFF = 16, HUB = 74, BEND = 130, STEP = 300;
+const H = lines.length * GAP + 40;
+const mid = (H - 6) / 2 + 12;
+const from = (i) => mid + (i - (lines.length - 1) / 2) * OFF;
+const to = (i) => 68 + i * GAP;
+const reach = Math.max(...lines.map((_, i) => Math.abs(to(i) - from(i))));
+const drawn = lines.map((l, i) => {
+  const y = to(i), y0 = from(i), x1 = BEND + Math.abs(y - y0);
+  const x0 = BEND + reach + 70 + ((i * 2) % 3) * 110;
+  const stops = l.stations.map((p, j) => ({ p, x: x0 + j * STEP, open: statusOf(p.status).state !== 'works' }));
+  let track = `M${HUB} ${y0}H${BEND}L${x1} ${y}`, dashed = '', x = x1;
+  let solid = true;
+  for (const s of stops) {
+    if (s.open) track += solid ? `H${s.x}` : `M${x} ${y}H${s.x}`; else dashed += `M${x} ${y}H${s.x}`;
+    solid = s.open;
+    x = s.x;
+  }
+  return { l, y, stops, track, dashed, end: x, title: typeof l.title === 'string' ? null : langVersions(l.title, DEFAULT_LANG) };
+});
+// As wide as the longest line, its letter and its title.
+const W = Math.max(860, ...drawn.map((d) => d.end + 84 + 170));
+---
+<svg class="map" viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Plan du réseau">
+  <path d={`M${HUB} ${from(lines.length - 1)}l-26 44v${Math.max(20, H - from(lines.length - 1) - 74)}`} fill="none" stroke="#c9d1dc" stroke-width="5" stroke-linejoin="round" />
+  {drawn.map(({ l, y, stops, track, dashed, end, title }) => (
+    <g>
+      <path d={track} fill="none" stroke={l.colour} stroke-width="10" stroke-linejoin="round" />
+      {dashed && <path d={dashed} fill="none" stroke={l.colour} stroke-width="10" stroke-dasharray="14 9" />}
+      {stops.map(({ p, x, open }) => (
+        <a href={`/${p.slug}/`}>
+          <circle class="stop" cx={x} cy={y} r="11" fill="#fff" stroke={open ? '#101b45' : '#8a94a8'} stroke-width="5" />
+          <text class="name" x={x} y={y - 25} text-anchor="middle">{p.name}</text>
+        </a>
+      ))}
+      <path d={`M${end + 13.5} ${y}H${end + 46}`} stroke={l.colour} stroke-width="10" />
+      <rect x={end + 40} y={y - 16} width="32" height="32" rx="7" fill={l.colour} />
+      {l.letter && <text class="letter" x={end + 56} y={y + 7} text-anchor="middle" fill={l.ink}>{l.letter}</text>}
+      {title
+        ? <g {...title.group}>{title.versions.map((v) => <text class="line" x={end + 84} y={y + 6} {...v.attrs}>{v.value}</text>)}</g>
+        : <text class="line" x={end + 84} y={y + 6}>{l.title}</text>}
+    </g>
+  ))}
+  <rect x={HUB - 13} y={from(0) - 17} width="26" height={OFF * (lines.length - 1) + 34} rx="13" fill="#fff" stroke="#101b45" stroke-width="5" />
+</svg>

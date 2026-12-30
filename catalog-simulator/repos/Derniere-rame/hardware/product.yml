@@ -1,0 +1,13 @@
+name: Dernière rame
+tagline:
+  fr: L'heure du dernier départ, correspondances comprises.
+category: { fr: Calcul d'horaires }
+section: Exploitation
+status: released
+kinds: [software]
+description:
+  fr:
+    - Donner une station d'arrivée, recevoir l'heure à laquelle il faut être sur le quai. Pas une minute de plus.
+poster: poster.png
+posterAlt:
+  fr: Une seule fenêtre allumée dans une rame, la nuit.
