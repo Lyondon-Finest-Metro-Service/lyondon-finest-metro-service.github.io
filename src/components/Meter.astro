@@ -1,0 +1,26 @@
+---
+// The latest version, in seven segments. A tag they cannot write is shown as text.
+import T from './T.astro';
+const { tag, lit } = Astro.props;
+const SEG = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg', '-': 'g' };
+const AT = { a: 'M9 4H29', b: 'M32 7V27', c: 'M32 33V53', d: 'M9 56H29', e: 'M6 33V53', f: 'M6 7V27', g: 'M9 30H29' };
+const text = tag ? tag.replace(/^v/i, '') : '---';
+const drawn = /^[\d.-]+$/.test(text);
+let x = 0;
+const glyphs = drawn ? [...text].map((c) => { const g = { c, x }; x += c === '.' ? 14 : 48; return g; }) : [];
+---
+<div class="meter">
+  <p class="flag" data-lit={lit ? '' : undefined}><T v={{ fr: 'Libre', en: 'Vacant' }} /></p>
+  <p class="reading">
+    <span class="label"><T v={{ fr: 'Compteur', en: 'Meter' }} /></span>
+    {drawn ? (
+      <svg viewBox={`-4 0 ${x} 60`} role="img" aria-label={tag ?? '—'}>
+        {glyphs.map(({ c, x }) => c === '.'
+          ? <circle cx={x} cy="55" r="4.5" fill="#ff4b2b" />
+          : <g transform={`translate(${x} 0) skewX(-4)`} fill="none" stroke-width="6" stroke-linecap="round">
+              {Object.entries(AT).map(([s, d]) => <path d={d} stroke={SEG[c].includes(s) ? '#ff4b2b' : '#2c1613'} />)}
+            </g>)}
+      </svg>
+    ) : <b>{tag}</b>}
+  </p>
+</div>

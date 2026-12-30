@@ -1,11 +1,12 @@
 ---
-import '@fontsource/doto/900.css';
 import { Image } from 'astro:assets';
 import { fixedValue, langAttributes, langVersions } from '../../zurp-o-matic/lang/page.mjs';
 import Page from '../components/Page.astro';
 import T from '../components/T.astro';
+import Lamp from '../components/Lamp.astro';
+import Meter from '../components/Meter.astro';
 import Badge from '../components/Badge.astro';
-import { DEFAULT_LANG, TABS, config, dateOf, network, statusOf } from '../lib/network.mjs';
+import { DEFAULT_LANG, TABS, config, dateOf, network, numberOf, statusOf } from '../lib/network.mjs';
 import { manualHtml } from '../lib/manual.mjs';
 
 export async function getStaticPaths() {
@@ -24,10 +25,11 @@ const alt = p.posterAlt ? langAttributes({ alt: p.posterAlt }, DEFAULT_LANG) : {
 const title = `${p.name} · Lyondon Finest Metro Service`;
 ---
 <Page titles={{ fr: title, en: title }} description={p.tagline ?? p.name}>
-  <section class="wall station" style={`--line:${line.colour}`}>
-    <div class="plate"><h1>{p.name}</h1></div>
+  <section class="door station">
+    <Lamp number={numberOf(p.slug, line.letter)} lit={status.state === 'open'} />
+    <h1>{p.name}</h1>
   </section>
-  <nav class="strip" style={`--line:${line.colour}`} aria-label="Ligne">
+  <nav class="strip" aria-label="Ligne">
     <a class="to-line" href="/#traffic"><Badge line={line} /><T v={line.title} /></a>
     <ol>
       {line.stations.map((s) => <li data-state={statusOf(s.status).state}><a href={`/${s.slug}/`} aria-current={s.slug === p.slug ? 'page' : undefined}>{s.name}</a></li>)}
@@ -37,22 +39,24 @@ const title = `${p.name} · Lyondon Finest Metro Service`;
     {p.poster && <Image class="poster" src={p.poster} width={760} {...alt} loading="eager" />}
     <div class="about">
       {p.tagline && <T as="p" class="tagline" v={p.tagline} />}
-      <div class="board">
-        <p><T v={{ fr: 'État', en: 'Status' }} /><b><T v={status.label} /></b></p>
-        <p><T v={{ fr: 'Dernier passage', en: 'Last arrival' }} /><b>{p.release ? p.release.tag : <T v={{ fr: 'aucun', en: 'none' }} />}</b></p>
-      </div>
+      <Meter tag={p.release?.tag} lit={status.state === 'open'} />
       {paragraphs && <div {...paragraphs.group}>{paragraphs.versions.map((v) => <div {...v.attrs}>{v.value.map((t) => <p>{t}</p>)}</div>)}</div>}
+      <div class="sticker">
+      <h2><T v={{ fr: 'À lire avant de monter', en: 'Please read before boarding' }} /></h2>
       <dl>
+        <dt><T v={{ fr: 'État', en: 'Status' }} /></dt><dd><T v={status.label} /></dd>
+        <dt><T v={{ fr: 'Version', en: 'Version' }} /></dt><dd>{p.release ? p.release.tag : <T v={{ fr: 'aucune', en: 'none' }} />}</dd>
         {p.category && <><dt><T v={{ fr: 'Type', en: 'Type' }} /></dt><dd><T v={p.category} /></dd></>}
         {p.basedOn && <><dt><T v={{ fr: 'D’après', en: 'Based on' }} /></dt><dd><T v={p.basedOn} /></dd></>}
-        {p.release && <><dt><T v={{ fr: 'Version du', en: 'Released' }} /></dt><dd><T v={dateOf(p.release.publishedAt)} /></dd></>}
+        {p.release && <><dt><T v={{ fr: 'Publiée le', en: 'Released' }} /></dt><dd><T v={dateOf(p.release.publishedAt)} /></dd></>}
         {p.license && <><dt><T v={{ fr: 'Licence', en: 'Licence' }} /></dt><dd>{p.license.spdx_id ?? p.license.name}</dd></>}
         <dt><T v={{ fr: 'Dépôt', en: 'Repository' }} /></dt><dd><a href={p.repo}>{p.repo.split('/').pop()}</a></dd>
       </dl>
+      </div>
     </div>
   </article>
   {tabs.length > 0 && (
-    <section class="manual" style={`--line:${line.colour}`}>
+    <section class="manual">
       <h2><T v={{ fr: 'Manuel', en: 'Manual' }} /></h2>
       <div class="stops" hidden={tabs.length < 2}>
         {tabs.map((t) => <a href={`#${t.id}`} data-tab={t.id}><T v={t.title} /></a>)}

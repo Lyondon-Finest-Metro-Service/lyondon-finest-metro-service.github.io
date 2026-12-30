@@ -2,8 +2,9 @@
 import Page from '../components/Page.astro';
 import T from '../components/T.astro';
 import Badge from '../components/Badge.astro';
+import Lamp from '../components/Lamp.astro';
 import Map from '../components/Map.astro';
-import { network, statusOf } from '../lib/network.mjs';
+import { network, numberOf, statusOf } from '../lib/network.mjs';
 const { products, lines } = await network();
 const n = (count, one, many) => `${count} ${count > 1 ? many : one}`;
 const count = {
@@ -11,16 +12,17 @@ const count = {
   en: `${n(lines.length, 'line', 'lines')}, ${n(products.length, 'station', 'stations')}.`,
 };
 ---
-<Page titles={{ fr: 'Lyondon Finest Metro Service', en: 'Lyondon Finest Metro Service' }} description={{ fr: 'Le plan du réseau et l’état du trafic.', en: 'The map of the network and the state of the service.' }}>
-  <section class="wall">
-    <div class="plate"><h1>Lyondon</h1><p><T v={count} /></p></div>
-    <div class="panel mapped"><Map lines={lines} /></div>
+<Page home titles={{ fr: 'Lyondon Finest Metro Service', en: 'Lyondon Finest Metro Service' }} description={{ fr: 'Le plan du réseau et l’état du trafic.', en: 'The map of the network and the state of the service.' }}>
+  <section class="door">
+    <h1>Lyondon Finest <br />Metro Service</h1>
+    <p class="count"><T v={count} /></p>
+    <div class="mapped"><Map lines={lines} /></div>
   </section>
   <div class="sheet">
     <section class="traffic" id="traffic">
       <h2><T v={{ fr: 'État du trafic', en: 'Service status' }} /></h2>
       {lines.map((l) => (
-        <section class="track" style={`--line:${l.colour}`}>
+        <section class="track">
           <h3><Badge line={l} /><T v={l.title} /></h3>
           <ul>
             {l.stations.map((p) => {
@@ -29,7 +31,7 @@ const count = {
                 <li data-state={s.state}>
                   <a href={`/${p.slug}/`}>{p.name}</a>
                   {p.tagline && <T as="p" v={p.tagline} />}
-                  <span class="state"><T v={s.label} />{p.release && <b>{p.release.tag}</b>}</span>
+                  <span class="state"><Lamp number={numberOf(p.slug, l.letter)} lit={s.state === 'open'} /><T v={s.label} /></span>
                 </li>
               );
             })}
@@ -37,7 +39,8 @@ const count = {
         </section>
       ))}
     </section>
-    <aside class="notice">
+    <aside>
+      <div class="notice">
       <h2><T v={{ fr: 'Avis aux voyageurs', en: 'Notice to passengers' }} /></h2>
       <T as="p" v={{
         fr: 'En raison de travaux au dépôt, la dernière rame part à 0 h 20 jusqu’à nouvel ordre.',
@@ -48,6 +51,16 @@ const count = {
         en: 'Please hold the handrail on the stairs. Items left behind are taken to the lockers.',
       }} />
       <T as="p" class="signed" v={{ fr: 'La direction', en: 'The management' }} />
+      </div>
+      <div class="sticker">
+        <h2><T v={{ fr: 'Tarifs', en: 'Fares' }} /></h2>
+        <dl>
+          <dt><T v={{ fr: 'Prise en charge', en: 'Initial charge' }} /></dt><dd>2,60</dd>
+          <dt><T v={{ fr: 'La station', en: 'Each station' }} /></dt><dd>0,80</dd>
+          <dt><T v={{ fr: 'Attente à quai, la minute', en: 'Waiting at platform, per minute' }} /></dt><dd>0,50</dd>
+          <dt><T v={{ fr: 'Retour à vide', en: 'Empty return' }} /></dt><dd><T v={{ fr: 'compris', en: 'included' }} /></dd>
+        </dl>
+      </div>
     </aside>
   </div>
 </Page>

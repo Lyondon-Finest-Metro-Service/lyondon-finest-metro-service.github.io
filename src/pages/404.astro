@@ -3,8 +3,8 @@ import Page from '../components/Page.astro';
 import T from '../components/T.astro';
 ---
 <Page titles={{ fr: 'Page introuvable', en: 'Page not found' }} description={{ fr: 'Page introuvable', en: 'Page not found' }}>
-  <section class="wall lost">
-    <div class="plate"><h1><T v={{ fr: 'Page introuvable', en: 'Page not found' }} /></h1></div>
-    <p class="panel"><T v={{ fr: 'Cette adresse n’est pas sur le réseau.', en: 'This address is not on the network.' }} />{' '}<a href="/"><T v={{ fr: 'Voir le plan', en: 'See the map' }} /></a></p>
+  <section class="door lost">
+    <h1><T v={{ fr: 'Page introuvable', en: 'Page not found' }} /></h1>
+    <p><T v={{ fr: 'Cette adresse n’est pas sur le réseau.', en: 'This address is not on the network.' }} />{' '}<a href="/"><T v={{ fr: 'Voir le plan', en: 'See the map' }} /></a></p>
   </section>
 </Page>

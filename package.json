@@ -10,9 +10,8 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@fontsource-variable/cabin": "^6.0.1",
-    "@fontsource/doto": "^6.0.0",
-    "@fontsource/hammersmith-one": "^6.0.0",
+    "@fontsource/barlow": "^6.0.1",
+    "@fontsource/barlow-condensed": "^6.0.1",
     "astro": "^7.3.5",
     "esbuild": "0.28.2",
     "esp-web-tools": "10.4.0",

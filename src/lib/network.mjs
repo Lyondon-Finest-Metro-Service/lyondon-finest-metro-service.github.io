@@ -6,15 +6,14 @@ import { readConfig } from '../../zurp-o-matic/config.mjs';
 export const DEFAULT_LANG = 'fr';
 export const config = readConfig(process.cwd());
 
-/** The lines of the network, by section of the vocabulary. A section out of it gets NO_LINE. */
+/** The lines of the network, by section of the vocabulary. A section out of it has no letter. */
 const LINES = {
-  Exploitation: { letter: 'A', colour: '#d9412b', ink: '#fff', title: { fr: 'Exploitation', en: 'Operations' } },
-  Stations: { letter: 'B', colour: '#1c7f54', ink: '#fff', title: { fr: 'Stations', en: 'Stations' } },
-  'Matériel roulant': { letter: 'C', colour: '#f2b21b', ink: '#101b45', title: { fr: 'Matériel roulant', en: 'Rolling stock' } },
-  Homologation: { letter: 'D', colour: '#7a5aa8', ink: '#fff', title: { fr: 'Homologation', en: 'Approval' } },
+  Exploitation: { letter: 'A', title: { fr: 'Exploitation', en: 'Operations' } },
+  Stations: { letter: 'B', title: { fr: 'Stations', en: 'Stations' } },
+  'Matériel roulant': { letter: 'C', title: { fr: 'Matériel roulant', en: 'Rolling stock' } },
+  Homologation: { letter: 'D', title: { fr: 'Homologation', en: 'Approval' } },
 };
-const NO_LINE = { letter: null, colour: '#6b7689', ink: '#fff' };
-export const lineOf = (section) => LINES[section] ?? { ...NO_LINE, title: section };
+export const lineOf = (section) => LINES[section] ?? { letter: null, title: section };
 
 const STATUSES = {
   released: { state: 'open', label: { fr: 'En service', en: 'In service' } },
@@ -23,6 +22,13 @@ const STATUSES = {
 };
 /** A status out of the vocabulary is shown as the sheet writes it. */
 export const statusOf = (status) => STATUSES[status] ?? { state: 'other', label: status };
+
+/** The number of a station, drawn from its slug: the same for as long as the repository keeps its name. */
+export function numberOf(slug, letter) {
+  let h = 7;
+  for (const c of slug) h = (h * 31 + c.charCodeAt(0)) % 900;
+  return `${1 + (h % 9)}${letter ?? 'X'}${String(10 + (h % 90))}`;
+}
 
 export const TABS = {
   overview: { fr: 'Présentation', en: 'Overview' },

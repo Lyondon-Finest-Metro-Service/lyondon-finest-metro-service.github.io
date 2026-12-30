@@ -1,0 +1,5 @@
+---
+// The number of a station, lit when it is in service. The state is always written beside it.
+const { number, lit } = Astro.props;
+---
+<span class="lamp" data-lit={lit ? '' : undefined}>{number}</span>
