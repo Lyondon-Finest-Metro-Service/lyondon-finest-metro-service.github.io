@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import { fixedValue } from '../../zurp-o-matic/lang/page.mjs';
+import { assembleCatalog } from '../../zurp-o-matic/catalog/assemble.mjs';
+import { readConfig } from '../../zurp-o-matic/config.mjs';
+
+const { vocabulary } = readConfig(process.cwd());
+const products = assembleCatalog({
+  products: (await getCollection('repoProducts')).map((e) => e.data),
+  sections: vocabulary.sections.map((id: string) => ({ id })),
+});
+---
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Lyondon Finest Metro Service</title>
+  </head>
+  <body>
+    <h1>Lyondon Finest Metro Service</h1>
+    <ul>
+      {products.map((p) => (
+        <li><a href={`/${p.slug}/`}>{p.name}</a> — {p.section}, {p.status} — {fixedValue(p.tagline, 'fr')}</li>
+      ))}
+    </ul>
+  </body>
+</html>

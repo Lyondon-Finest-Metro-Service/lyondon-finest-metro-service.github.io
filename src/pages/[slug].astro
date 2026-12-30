@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import { fixedValue } from '../../zurp-o-matic/lang/page.mjs';
+import { readConfig } from '../../zurp-o-matic/config.mjs';
+import { manualHtml } from '../lib/manual.mjs';
+
+export async function getStaticPaths() {
+  return (await getCollection('repoProducts')).map((e) => ({ params: { slug: e.data.slug }, props: { product: e.data } }));
+}
+const { product: p } = Astro.props;
+const shown = readConfig(process.cwd()).vocabulary.manualTabs.filter((id: string) => p.manual?.tabs.some((t) => t.id === id));
+const tabs = shown.map((id: string) => p.manual.tabs.find((t) => t.id === id));
+---
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{p.name}</title>
+  </head>
+  <body>
+    <p><a href="/">Accueil</a></p>
+    <h1>{p.name}</h1>
+    <p>{p.section}, {p.status}{p.release && `, ${p.release.tag}`}</p>
+    {p.tagline && <p>{fixedValue(p.tagline, 'fr')}</p>}
+    {p.poster && <Image src={p.poster} alt="" width={420} />}
+    {(fixedValue(p.description, 'fr') ?? []).map((t: string) => <p>{t}</p>)}
+    {tabs.map((tab) => tab.files.map((file) => (
+      <section id={`${tab.id}.${file.lang}`} lang={file.lang}>
+        <h2>{tab.id} ({file.lang})</h2>
+        <Fragment set:html={manualHtml(p, tab.id, file, shown)} />
+      </section>
+    )))}
+  </body>
+</html>

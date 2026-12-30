@@ -1,0 +1,24 @@
+org: Lyondon-Finest-Metro-Service
+site: https://lyondon-finest-metro-service.github.io
+reservedSlugs: []
+orgReadmeRepo: .github
+strict: true
+
+members:
+  assets: hardware
+  sheet: product.yml
+  manual: manual
+
+vocabulary:
+  sections: [homologation]
+  statuses: [released]
+  manualTabs: [overview, assembly, setup, usage]
+
+sheetFields:
+  tagline: { type: text }
+  description: { type: list, items: { type: text } }
+  basedOn: { type: text, optional: true }
+
+files:
+  simulator: catalog-simulator
+  dist: dist
